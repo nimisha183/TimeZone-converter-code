@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Script Loading Test</title>
+</head>
+<body>
+    <h1>🔧 Script Loading Protection Test</h1>
+    
+    <div style="background: #f0f0f0; padding: 20px; margin: 20px 0; border-radius: 5px;">
+        <h3>How to Test:</h3>
+        <ol>
+            <li>Load the Time Converter extension in Chrome</li>
+            <li>Open Chrome DevTools (F12)</li>
+            <li>Go to the Console tab</li>
+            <li>Refresh this page</li>
+            <li>Look for console messages about script loading</li>
+        </ol>
+        
+        <h3>✅ Expected Console Output:</h3>
+        <pre style="background: #e8e8e8; padding: 10px; border-radius: 3px;">
+Time converter script already loaded, skipping...
+        </pre>
+        
+        <h3>❌ Should NOT See:</h3>
+        <pre style="background: #ffe8e8; padding: 10px; border-radius: 3px;">
+Uncaught SyntaxError: Identifier 'CONFIG' has already been declared
+        </pre>
+    </div>
+    
+    <div style="background: #e8f5e8; padding: 15px; margin: 20px 0; border-radius: 5px;">
+        <p><strong>Right-click anywhere on this text to test context menu:</strong></p>
+        <p>Our team meeting is scheduled for Monday, September 1, 2025 at 12:00 PM Pacific Time.</p>
+    </div>
+    
+    <script>
+        // Force a page reload to test script protection
+        setTimeout(() => {
+            console.log('Page loaded, extension should be working without errors');
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>False Positive Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .should-highlight {
+            background: #e8f5e8;
+            border-left: 4px solid green;
+        }
+        .should-not-highlight {
+            background: #fff5f5;
+            border-left: 4px solid red;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 False Positive Test Page</h1>
+    <p>This page tests that the extension doesn't highlight non-date/time content.</p>
+    
+    <div class="test-section should-not-highlight">
+        <h3>❌ These should NOT be highlighted:</h3>
+        <p>(1) Log into your personal zoom account.</p>
+        <p>(2) To join, click this link and hit "Connect".</p>
+        <p>Full-Time MBA Program</p>
+        <p>Haas School of Business, University of California, Berkeley, 430 Student Services Bldg. #1906, Berkeley, CA 94720</p>
+        <p>(1) Log into your personal zoom account.</p>
+        <p>(2) To join, click this</p>
+        <p>Contact us at (555) 123-4567</p>
+        <p>Room number 1234</p>
+        <p>Building 2024</p>
+        <p>Section 15</p>
+    </div>
+    
+    <div class="test-section should-highlight">
+        <h3>✅ These SHOULD be highlighted:</h3>
+        <p>Our team meeting is scheduled for Monday, September 1, 2025 at 12:00 PM Pacific Time.</p>
+        <p>Let's meet tomorrow at 3:30 PM EST.</p>
+        <p>The deadline is next Friday at 5 PM PST.</p>
+        <p>Conference call scheduled for December 15th, 2024 at 2:00 PM GMT.</p>
+        <p>Meeting on 2024-12-15 at 14:30</p>
+        <p>Event: 15/12/2024 2:30 PM</p>
+        <p>Today at 3 PM</p>
+        <p>Tomorrow 9:00 AM</p>
+    </div>
+    
+    <div class="test-section should-not-highlight">
+        <h3>❌ Edge cases that should NOT be highlighted:</h3>
+        <p>We have 2024 students enrolled.</p>
+        <p>The total is $15.50</p>
+        <p>Version 1.2.3</p>
+        <p>Page 15 of 30</p>
+        <p>Chapter 12</p>
+        <p>Item #456</p>
+        <p>Score: 85/100</p>
+    </div>
+    
+    <h2>🎯 Testing Instructions</h2>
+    <ol>
+        <li>Load the Time Converter extension in Chrome</li>
+        <li>Refresh this page</li>
+        <li>Check that ONLY the green section items are highlighted</li>
+        <li>Red section items should have NO highlighting</li>
+        <li>Click any highlighted text to test conversion</li>
+    </ol>
+    
+    <p><strong>Expected Result:</strong> No false positives, only genuine date/time expressions highlighted.</p>
+</body>
+</html>

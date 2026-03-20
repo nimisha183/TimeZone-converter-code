@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Parsing Fix</title>
+    <script src="libs/moment.min.js"></script>
+    <script src="libs/moment-timezone.min.js"></script>
+</head>
+<body>
+    <h1>Test Date/Time Parsing</h1>
+    <div id="results"></div>
+    
+    <script>
+    // Test the exact input you provided
+    const testInput = "The Student Perspective Date: Tuesday, September 2, 2025 Time: 12:00 PM - 1:00 PM (Pacific Time UTC -07:00)";
+    
+    console.log("Testing input:", testInput);
+    
+    // Expected result:
+    // Tuesday, September 2, 2025 12:00 PM PDT should convert to:
+    // Wednesday, September 3, 2025 12:30 AM IST (12:00 PM PDT + 12.5 hours = 12:30 AM next day IST)
+    
+    function parseAndConvertToIST(text) {
+      try {
+        console.log('Parsing text:', text);
+        
+        let detectedTimezone = null;
+        let isTimeRange = false;
+        
+        // Check for time ranges first
+        const timeRangeMatch = text.match(/(\d{1,2}:\d{2}\s*(?:AM|PM|am|pm))\s*-\s*(\d{1,2}:\d{2}\s*(?:AM|PM|am|pm))/i);
+        if (timeRangeMatch) {
+          isTimeRange = true;
+          console.log('Detected time range:', timeRangeMatch[1], 'to', timeRangeMatch[2]);
+        }
+        
+        // Extract timezone
+        const timezoneMatch = text.match(/\(([^)]*(?:UTC|GMT|PST|EST|CST|MST|PDT|EDT|CDT|MDT|IST|BST|Pacific|Eastern|Central|Mountain)[^)]*)\)/i);
+        
+        if (timezoneMatch) {
+          const timezoneText = timezoneMatch[1];
+          console.log('Timezone text found:', timezoneText);
+          
+          if (timezoneText.includes('Pacific Time') || timezoneText.includes('UTC -07:00')) {
+            detectedTimezone = 'PDT';
+          }
+        }
+        
+        // Parse date: "Tuesday, September 2, 2025"
+        const fullDateMatch = text.match(/([A-Za-z]+),\s+([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})/i);
+        let dateText = '';
+        if (fullDateMatch) {
+          const monthName = fullDateMatch[2];
+          const day = fullDateMatch[3];
+          const year = fullDateMatch[4];
+          dateText = `${monthName} ${day}, ${year}`;
+          console.log('Parsed date:', dateText);
+        }
+        
+        // Use start time for base calculation
+        const timeText = timeRangeMatch ? timeRangeMatch[1] : '';
+        const fullDateTime = `${dateText} ${timeText}`;
+        
+        console.log('Full date time to parse:', fullDateTime);
+        
+        // Parse with Pacific timezone
+        const parsedDate = moment.tz(fullDateTime, 'MMMM D, YYYY h:mm A', 'America/Los_Angeles');
+        console.log('Parsed moment (PDT):', parsedDate.format());
+        
+        // Convert to IST
+        const istTime = parsedDate.clone().tz('Asia/Kolkata');
+        console.log('IST time:', istTime.format());
+        
+        if (isTimeRange) {
+          const endTimeStr = timeRangeMatch[2];
+          const endDateTime = `${dateText} ${endTimeStr}`;
+          const endParsed = moment.tz(endDateTime, 'MMMM D, YYYY h:mm A', 'America/Los_Angeles');
+          const endIST = endParsed.tz('Asia/Kolkata');
+          
+          return {
+            success: true,
+            istTime: `${istTime.format('dddd, MMMM D, YYYY h:mm A')} - ${endIST.format('h:mm A [IST]')}`,
+            detectedTimezone: 'PDT'
+          };
+        } else {
+          return {
+            success: true,
+            istTime: istTime.format('dddd, MMMM D, YYYY h:mm:ss A [IST]'),
+            detectedTimezone: 'PDT'
+          };
+        }
+        
+      } catch (error) {
+        return { success: false, error: error.message };
+      }
+    }
+    
+    // Test the conversion
+    const result = parseAndConvertToIST(testInput);
+    
+    const resultsDiv = document.getElementById('results');
+    resultsDiv.innerHTML = `
+      <h2>Results:</h2>
+      <p><strong>Input:</strong> ${testInput}</p>
+      <p><strong>Success:</strong> ${result.success}</p>
+      <p><strong>Detected Timezone:</strong> ${result.detectedTimezone || 'None'}</p>
+      <p><strong>IST Result:</strong> ${result.istTime || result.error}</p>
+      
+      <h3>Expected vs Actual:</h3>
+      <p><strong>Expected:</strong> Wednesday, September 3, 2025 12:30:00 AM - 1:30:00 AM IST</p>
+      <p><strong>Actual:</strong> ${result.istTime}</p>
+    `;
+    
+    console.log('Final result:', result);
+    </script>
+</body>
+</html>

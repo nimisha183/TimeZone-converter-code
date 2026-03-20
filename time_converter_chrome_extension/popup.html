@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Zone Converter</title>
+    <style>
+        body {
+            width: 320px;
+            min-height: 400px;
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .section h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .feature-list li {
+            padding: 5px 0;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li::before {
+            content: '✓';
+            margin-right: 8px;
+            color: #4ade80;
+            font-weight: bold;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 10px;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .current-time {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .timezone-info {
+            text-align: center;
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            font-size: 16px;
+            display: block;
+        }
+        
+        .instructions {
+            font-size: 11px;
+            line-height: 1.4;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🕒 Time Zone Converter</h1>
+        <p>Convert dates & times to IST</p>
+    </div>
+    
+    <div class="section">
+        <h3>How to Use</h3>
+        <div class="instructions">
+            1. Browse any website<br>
+            2. Look for highlighted date/time text<br>
+            3. Click highlighted text to convert to IST<br>
+            4. Or right-click selected text → "Convert to IST"
+        </div>
+    </div>
+    
+    <div class="section">
+        <h3>Quick Convert</h3>
+        <div class="input-group">
+            <label for="dateTimeInput">Enter Date/Time:</label>
+            <input type="text" id="dateTimeInput" placeholder="e.g., Tuesday, Sep 2, 2025 12:00 PM PST">
+        </div>
+        <button class="btn" id="convertBtn">Convert to IST</button>
+        <div id="result"></div>
+    </div>
+    
+    <div class="section">
+        <h3>Current IST Time</h3>
+        <div class="current-time" id="currentTime">Loading...</div>
+        <div class="timezone-info">Asia/Kolkata (UTC +05:30)</div>
+    </div>
+    
+    <div class="section">
+        <h3>Features</h3>
+        <ul class="feature-list">
+            <li>Auto-detects 15+ time formats</li>
+            <li>Natural language support</li>
+            <li>Multiple timezone recognition</li>
+            <li>Visual highlighting</li>
+            <li>Context menu integration</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h3>Statistics</h3>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-value" id="detectedCount">0</span>
+                <span>Detected</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="convertedCount">0</span>
+                <span>Converted</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="accuracy">100%</span>
+                <span>Accuracy</span>
+            </div>
+        </div>
+    </div>
+    
+    <script src="libs/moment.min.js"></script>
+    <script src="libs/moment-timezone.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

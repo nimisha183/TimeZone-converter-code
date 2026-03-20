@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clock face circle -->
+  <circle cx="8" cy="8" r="7" fill="none" stroke="black" stroke-width="1"/>
+  
+  <!-- Hour markers -->
+  <circle cx="8" cy="2" r="0.5" fill="black"/>
+  <circle cx="14" cy="8" r="0.5" fill="black"/>
+  <circle cx="8" cy="14" r="0.5" fill="black"/>
+  <circle cx="2" cy="8" r="0.5" fill="black"/>
+  
+  <!-- Center dot -->
+  <circle cx="8" cy="8" r="0.8" fill="black"/>
+  
+  <!-- Hour hand (pointing to 5:30 - between 5 and 6) -->
+  <line x1="8" y1="8" x2="11.5" y2="11.5" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+  
+  <!-- Minute hand (pointing to 6 - straight down) -->
+  <line x1="8" y1="8" x2="8" y2="13" stroke="black" stroke-width="1" stroke-linecap="round"/>
+</svg>

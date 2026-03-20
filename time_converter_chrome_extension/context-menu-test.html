@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context Menu Test - Time Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .test-section {
+            background: #f9f9f9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .test-text {
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #007acc;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .test-text:hover {
+            background: #f0f8ff;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🕒 Time Converter Extension - Context Menu Test</h1>
+    
+    <div class="instructions">
+        <h3>📋 How to Test Context Menu:</h3>
+        <ol>
+            <li>Load the Time Converter extension in Chrome</li>
+            <li><strong>Right-click</strong> on any date/time text below</li>
+            <li>Look for "Convert to IST" in the context menu</li>
+            <li>Click it to see the conversion in an alert</li>
+        </ol>
+        <p><strong>Note:</strong> There's no highlighting anymore - just right-click on any date/time text!</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>✅ Test These Date/Time Expressions:</h3>
+        
+        <div class="test-text">
+            Our team meeting is scheduled for Monday, September 1, 2025 at 12:00 PM Pacific Time.
+        </div>
+        
+        <div class="test-text">
+            Let's meet tomorrow at 3:30 PM EST.
+        </div>
+        
+        <div class="test-text">
+            The deadline is next Friday at 5 PM PST.
+        </div>
+        
+        <div class="test-text">
+            Conference call scheduled for December 15th, 2024 at 2:00 PM GMT.
+        </div>
+        
+        <div class="test-text">
+            Meeting on 2024-12-15 at 14:30 UTC.
+        </div>
+        
+        <div class="test-text">
+            Event: 15/12/2024 2:30 PM EST.
+        </div>
+        
+        <div class="test-text">
+            Sent: Wednesday, October 2, 2024 9:45 AM PST.
+        </div>
+        
+        <div class="test-text">
+            Due date: Monday, Nov 11 at 6:00 PM Central Time.
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>🎯 Expected Behavior:</h3>
+        <ul>
+            <li>✅ Right-click shows "Convert to IST" option</li>
+            <li>✅ Clicking it opens alert with converted time</li>
+            <li>✅ Conversion should be accurate to IST timezone</li>
+            <li>✅ No highlighting or visual changes to text</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h3>📊 Sample Expected Results:</h3>
+        <p><strong>"Monday, September 1, 2025 at 12:00 PM Pacific Time"</strong><br>
+        → Should convert to: <em>Tuesday, September 2, 2025 12:30 AM IST</em></p>
+        
+        <p><strong>"December 15th, 2024 at 2:00 PM GMT"</strong><br>
+        → Should convert to: <em>December 15, 2024 7:30 PM IST</em></p>
+    </div>
+</body>
+</html>

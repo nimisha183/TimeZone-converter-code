@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Converter Extension Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .test-section h3 {
+            color: #333;
+            margin-top: 0;
+        }
+        .example {
+            background: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #007acc;
+            font-weight: bold;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🕒 Time Converter Extension Test Page</h1>
+    
+    <div class="instructions">
+        <h3>How to Test:</h3>
+        <ol>
+            <li>Install the Time Converter extension in your browser</li>
+            <li>Look for highlighted date/time text below (should appear in green)</li>
+            <li>Click on any highlighted text to convert to IST</li>
+            <li>Try right-clicking and selecting "Convert to IST" from context menu</li>
+            <li>Use the extension popup for manual conversions</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>Meeting Schedules</h3>
+        <p>Our team meeting is scheduled for <span class="example">Tuesday, September 2, 2025 at 12:00 PM Pacific Time</span>.</p>
+        <p>The presentation will be from <span class="example">12:00 PM - 1:00 PM (Pacific Time UTC -07:00)</span>.</p>
+        <p>Follow-up call is <span class="example">tomorrow at 3:00 PM PST</span>.</p>
+    </div>
+
+    <div class="test-section">
+        <h3>Event Announcements</h3>
+        <p>Conference starts on <span class="example">September 15, 2025 at 9:00 AM EST</span>.</p>
+        <p>Registration deadline: <span class="example">2025-09-01T23:59:59Z</span></p>
+        <p>Early bird pricing until <span class="example">08/30/2025 11:59 PM</span>.</p>
+    </div>
+
+    <div class="test-section">
+        <h3>International Times</h3>
+        <p>London office hours: <span class="example">9:00 AM - 5:00 PM GMT</span></p>
+        <p>Tokyo meeting: <span class="example">14:30 JST today</span></p>
+        <p>Sydney presentation: <span class="example">10.09.2025 15:30</span></p>
+    </div>
+
+    <div class="test-section">
+        <h3>Natural Language</h3>
+        <p>The demo is <span class="example">today at 4:00 PM</span>.</p>
+        <p>Deadline is <span class="example">tomorrow at noon</span>.</p>
+        <p>Last week's meeting was <span class="example">yesterday at 2:30 PM EST</span>.</p>
+    </div>
+
+    <div class="test-section">
+        <h3>Various Formats</h3>
+        <p>System maintenance: <span class="example">2025-09-02 03:00:00 UTC</span></p>
+        <p>Server restart: <span class="example">Sep 2, 2025 3:00 AM</span></p>
+        <p>Backup schedule: <span class="example">Monday, 9/2/25 at 3:00 AM PDT</span></p>
+    </div>
+
+    <div class="test-section">
+        <h3>Complex Scenarios</h3>
+        <p>Multi-timezone call: <span class="example">Thursday, September 5, 2025 2:00 PM EST / 11:00 AM PST / 7:00 PM GMT</span></p>
+        <p>Recurring meeting: <span class="example">Every Tuesday at 10:00 AM Pacific Time</span></p>
+        <p>All-day event: <span class="example">Friday, September 6, 2025 (All day PDT)</span></p>
+    </div>
+
+    <div class="instructions">
+        <h3>Extension Features to Test:</h3>
+        <ul>
+            <li><strong>Visual Highlighting:</strong> Date/time text should be highlighted in green</li>
+            <li><strong>Click Conversion:</strong> Click any highlighted text for instant IST conversion</li>
+            <li><strong>Context Menu:</strong> Right-click selected text and choose "Convert to IST"</li>
+            <li><strong>Tooltips:</strong> Hover over highlighted text to see conversion hint</li>
+            <li><strong>Popup Interface:</strong> Click extension icon for manual conversion tool</li>
+            <li><strong>Current Time:</strong> Check current IST time in the popup</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h3>Test Text for Manual Selection</h3>
+        <p>Select this text and use the context menu: The webinar starts on Wednesday, August 28, 2025 at 2:00 PM Eastern Time.</p>
+        <p>Try selecting this: Meeting rescheduled to 2025-08-29T16:30:00-04:00</p>
+        <p>Test this format: Conference call today at 11:00 AM CST</p>
+    </div>
+
+    <script>
+        // Simple script to log when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded - Time Converter extension should now highlight date/time text');
+            
+            // Add a note about the current time for reference
+            const currentTime = new Date();
+            console.log('Current browser time:', currentTime.toString());
+            console.log('Current UTC time:', currentTime.toUTCString());
+        });
+    </script>
+</body>
+</html>
